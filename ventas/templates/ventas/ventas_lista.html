@@ -1,0 +1,17 @@
+{% extends "ventas/base.html" %}
+{% load formato %}
+{% block contenido %}
+<h1>Ventas del día</h1>
+<form method="get" class="tarjeta"><label for="fecha">Fecha</label><input type="date" name="fecha" id="fecha" value="{{ dia|date:'Y-m-d' }}"><p><button class="btn sec" type="submit">Ver</button></p>
+<p>Total confirmado del día: <strong>{{ total|clp }}</strong></p></form>
+<table><thead><tr><th>N°</th><th>Hora</th><th>Punto de venta</th><th>Cajero</th><th class="num">Total</th><th>Estado</th><th>Pedido</th><th></th></tr></thead><tbody>
+{% for v in ventas %}<tr><td>{{ v.folio }}</td><td>{{ v.creada_en|time:"H:i" }}</td><td>{{ v.punto_venta.nombre }}</td><td>{{ v.usuario.nombre }}</td><td class="num">{{ v.total|clp }}</td>
+<td>{% if v.estado == "ANULADA" %}<span class="insignia roja">ANULADA</span>{% else %}<span class="insignia verde">CONFIRMADA</span>{% endif %}</td>
+<td>{{ v.pedido.get_estado_display|default:v.pedido.estado }}</td>
+<td><a class="btn sec chico" href="{% url 'venta_ticket' v.pk %}">Ticket</a>
+{% if user.rol == "ADMIN" and v.estado == "CONFIRMADA" %}
+<form method="post" action="{% url 'venta_anular' v.pk %}">{% csrf_token %}<input type="text" name="motivo" placeholder="Motivo de anulación" minlength="5" maxlength="250" required><button class="btn peligro chico" type="submit">Anular</button></form>
+{% elif v.estado == "ANULADA" %}<div class="ayuda">{{ v.motivo_anulacion }}</div>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="8">No hay ventas en esta fecha.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

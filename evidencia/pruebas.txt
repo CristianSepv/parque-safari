@@ -1,0 +1,225 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 81 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, contenttypes, sessions, ventas
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+  Applying ventas.0001_initial...test_cada_cajero_tiene_su_propia_caja (ventas.tests.test_flujo.PruebasJornadaYCaja.test_cada_cajero_tiene_su_propia_caja) ... ok
+test_cajero_no_puede_cerrar_la_jornada (ventas.tests.test_flujo.PruebasJornadaYCaja.test_cajero_no_puede_cerrar_la_jornada) ... Forbidden (Permission denied): /jornada/cerrar/
+Traceback (most recent call last):
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\views\decorators\http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\accesos.py", line 34, in envoltura
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+ok
+test_cierre_de_caja_calcula_la_diferencia (ventas.tests.test_flujo.PruebasJornadaYCaja.test_cierre_de_caja_calcula_la_diferencia) ... ok
+test_no_se_cierra_la_jornada_con_cajas_abiertas (ventas.tests.test_flujo.PruebasJornadaYCaja.test_no_se_cierra_la_jornada_con_cajas_abiertas) ... ok
+test_no_se_puede_abrir_caja_sin_jornada (ventas.tests.test_flujo.PruebasJornadaYCaja.test_no_se_puede_abrir_caja_sin_jornada) ... ok
+test_solo_existe_una_jornada_abierta (ventas.tests.test_flujo.PruebasJornadaYCaja.test_solo_existe_una_jornada_abierta) ... ok
+test_accion_desconocida_da_404 (ventas.tests.test_flujo.PruebasPedidosYMesas.test_accion_desconocida_da_404) ... Not Found: /pedidos/34a307a7-0660-4bff-ae23-f25ba17e358c/borrar/
+ok
+test_chef_no_puede_entregar (ventas.tests.test_flujo.PruebasPedidosYMesas.test_chef_no_puede_entregar) ... Forbidden (Permission denied): /pedidos/6244da17-843b-4b77-bf1b-f3db9ca9b3f6/entregar/
+Traceback (most recent call last):
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\views\decorators\http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\accesos.py", line 35, in envoltura
+    return vista(request, *args, **kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\views.py", line 403, in pedido_accion
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+ok
+test_flujo_completo_del_pedido (ventas.tests.test_flujo.PruebasPedidosYMesas.test_flujo_completo_del_pedido) ... ok
+test_liberar_mesa_registra_el_tiempo (ventas.tests.test_flujo.PruebasPedidosYMesas.test_liberar_mesa_registra_el_tiempo) ... ok
+test_mesero_no_puede_preparar (ventas.tests.test_flujo.PruebasPedidosYMesas.test_mesero_no_puede_preparar) ... Forbidden (Permission denied): /pedidos/fcc1b787-6b1e-4d5c-b5f9-9ae3076dd205/preparar/
+Traceback (most recent call last):
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\views\decorators\http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\accesos.py", line 35, in envoltura
+    return vista(request, *args, **kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\views.py", line 403, in pedido_accion
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+ok
+test_no_se_deshabilita_una_mesa_ocupada (ventas.tests.test_flujo.PruebasPedidosYMesas.test_no_se_deshabilita_una_mesa_ocupada) ... ok
+test_no_se_puede_entregar_un_pedido_sin_prepararlo (ventas.tests.test_flujo.PruebasPedidosYMesas.test_no_se_puede_entregar_un_pedido_sin_prepararlo) ... ok
+test_reasignar_mesa (ventas.tests.test_flujo.PruebasPedidosYMesas.test_reasignar_mesa) ... ok
+test_reporte_suma_solo_ventas_confirmadas (ventas.tests.test_flujo.PruebasReportes.test_reporte_suma_solo_ventas_confirmadas) ... ok
+test_anular_exige_motivo (ventas.tests.test_flujo.PruebasVentas.test_anular_exige_motivo) ... ok
+test_anular_venta_libera_mesa_y_cancela_pedido (ventas.tests.test_flujo.PruebasVentas.test_anular_venta_libera_mesa_y_cancela_pedido) ... ok
+test_cajero_no_puede_anular (ventas.tests.test_flujo.PruebasVentas.test_cajero_no_puede_anular) ... Forbidden (Permission denied): /venta/35532c3b-9b7e-4886-919f-0253f0e11893/anular/
+Traceback (most recent call last):
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\views\decorators\http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\accesos.py", line 34, in envoltura
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+ok
+test_comentario_llega_al_ticket_de_cocina (ventas.tests.test_flujo.PruebasVentas.test_comentario_llega_al_ticket_de_cocina) ... ok
+test_consumo_interno_exige_trabajador (ventas.tests.test_flujo.PruebasVentas.test_consumo_interno_exige_trabajador) ... Bad Request: /venta/nueva/
+ok
+test_folios_son_correlativos (ventas.tests.test_flujo.PruebasVentas.test_folios_son_correlativos) ... ok
+test_no_se_puede_vender_en_una_mesa_ocupada (ventas.tests.test_flujo.PruebasVentas.test_no_se_puede_vender_en_una_mesa_ocupada) ... Bad Request: /venta/nueva/
+ok
+test_precio_especial_autorizado_por_admin_queda_registrado (ventas.tests.test_flujo.PruebasVentas.test_precio_especial_autorizado_por_admin_queda_registrado) ... ok
+test_precio_especial_con_clave_de_cajero_se_rechaza (ventas.tests.test_flujo.PruebasVentas.test_precio_especial_con_clave_de_cajero_se_rechaza) ... Bad Request: /venta/nueva/
+ok
+test_precio_especial_exige_motivo (ventas.tests.test_flujo.PruebasVentas.test_precio_especial_exige_motivo) ... Bad Request: /venta/nueva/
+ok
+test_precio_especial_sin_autorizacion_se_rechaza (ventas.tests.test_flujo.PruebasVentas.test_precio_especial_sin_autorizacion_se_rechaza) ... Bad Request: /venta/nueva/
+ok
+test_producto_de_otro_punto_de_venta_se_rechaza (ventas.tests.test_flujo.PruebasVentas.test_producto_de_otro_punto_de_venta_se_rechaza) ... Bad Request: /venta/nueva/
+ok
+test_ticket_de_juegos_no_deja_nada_pendiente (ventas.tests.test_flujo.PruebasVentas.test_ticket_de_juegos_no_deja_nada_pendiente) ... ok
+test_venta_con_mesa_ocupa_la_mesa (ventas.tests.test_flujo.PruebasVentas.test_venta_con_mesa_ocupa_la_mesa) ... ok
+test_venta_rapida_de_bebida_queda_lista_para_retirar (ventas.tests.test_flujo.PruebasVentas.test_venta_rapida_de_bebida_queda_lista_para_retirar) ... ok
+test_venta_sin_productos_se_rechaza (ventas.tests.test_flujo.PruebasVentas.test_venta_sin_productos_se_rechaza) ... Bad Request: /venta/nueva/
+ok
+test_registrar_muchas_ventas_seguidas (ventas.tests.test_rendimiento.PruebasRendimiento.test_registrar_muchas_ventas_seguidas) ... ok
+test_reporte_con_muchas_ventas_carga_rapido (ventas.tests.test_rendimiento.PruebasRendimiento.test_reporte_con_muchas_ventas_carga_rapido) ... ok
+test_bloqueo_tras_cinco_intentos_aunque_la_clave_sea_correcta (ventas.tests.test_seguridad.PruebasAutenticacion.test_bloqueo_tras_cinco_intentos_aunque_la_clave_sea_correcta) ... ok
+test_clave_se_guarda_como_hash (ventas.tests.test_seguridad.PruebasAutenticacion.test_clave_se_guarda_como_hash) ... ok
+test_csrf_bloquea_formulario_sin_token (ventas.tests.test_seguridad.PruebasAutenticacion.test_csrf_bloquea_formulario_sin_token) ... Forbidden (CSRF cookie not set.): /ingresar/
+ok
+test_login_correcto_redirige_al_inicio (ventas.tests.test_seguridad.PruebasAutenticacion.test_login_correcto_redirige_al_inicio) ... ok
+test_login_fallido_queda_en_auditoria (ventas.tests.test_seguridad.PruebasAutenticacion.test_login_fallido_queda_en_auditoria) ... ok
+test_login_incorrecto_no_inicia_sesion (ventas.tests.test_seguridad.PruebasAutenticacion.test_login_incorrecto_no_inicia_sesion) ... ok
+test_sesion_expira_a_los_30_minutos (ventas.tests.test_seguridad.PruebasAutenticacion.test_sesion_expira_a_los_30_minutos) ... ok
+test_usuario_desactivado_no_puede_entrar (ventas.tests.test_seguridad.PruebasAutenticacion.test_usuario_desactivado_no_puede_entrar) ... ok
+test_acceso_denegado_queda_registrado (ventas.tests.test_seguridad.PruebasAutorizacion.test_acceso_denegado_queda_registrado) ... Forbidden (Permission denied): /usuarios/
+Traceback (most recent call last):
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\accesos.py", line 34, in envoltura
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+ok
+test_admin_si_accede_a_usuarios (ventas.tests.test_seguridad.PruebasAutorizacion.test_admin_si_accede_a_usuarios) ... ok
+test_cajero_no_accede_a_usuarios (ventas.tests.test_seguridad.PruebasAutorizacion.test_cajero_no_accede_a_usuarios) ... Forbidden (Permission denied): /usuarios/
+Traceback (most recent call last):
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\accesos.py", line 34, in envoltura
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+ok
+test_cajero_no_ve_ticket_de_otro_cajero (ventas.tests.test_seguridad.PruebasAutorizacion.test_cajero_no_ve_ticket_de_otro_cajero) ... Not Found: /venta/20997a33-595f-4165-b6ac-1179a2335c15/ticket/
+ok
+test_chef_no_puede_vender (ventas.tests.test_seguridad.PruebasAutorizacion.test_chef_no_puede_vender) ... Forbidden (Permission denied): /venta/nueva/
+Traceback (most recent call last):
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\accesos.py", line 34, in envoltura
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+ok
+test_mesero_no_ve_reportes_ni_auditoria (ventas.tests.test_seguridad.PruebasAutorizacion.test_mesero_no_ve_reportes_ni_auditoria) ... Forbidden (Permission denied): /reportes/
+Traceback (most recent call last):
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\accesos.py", line 34, in envoltura
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /auditoria/
+Traceback (most recent call last):
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\proyectos\parque_safari_django\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\proyectos\parque_safari_django\ventas\accesos.py", line 34, in envoltura
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+ok
+test_pagina_protegida_redirige_al_login (ventas.tests.test_seguridad.PruebasAutorizacion.test_pagina_protegida_redirige_al_login) ... ok
+test_cabeceras_de_seguridad_presentes (ventas.tests.test_seguridad.PruebasProteccionContraAtaques.test_cabeceras_de_seguridad_presentes) ... ok
+test_cantidad_fuera_de_rango_se_rechaza (ventas.tests.test_seguridad.PruebasProteccionContraAtaques.test_cantidad_fuera_de_rango_se_rechaza) ... Bad Request: /venta/nueva/
+Bad Request: /venta/nueva/
+ok
+test_carrito_con_json_invalido_se_rechaza (ventas.tests.test_seguridad.PruebasProteccionContraAtaques.test_carrito_con_json_invalido_se_rechaza) ... Bad Request: /venta/nueva/
+ok
+test_cliente_no_puede_imponer_el_precio (ventas.tests.test_seguridad.PruebasProteccionContraAtaques.test_cliente_no_puede_imponer_el_precio) ... ok
+test_comentario_con_script_se_muestra_escapado (ventas.tests.test_seguridad.PruebasProteccionContraAtaques.test_comentario_con_script_se_muestra_escapado) ... ok
+test_ids_mal_formados_no_provocan_error_500 (ventas.tests.test_seguridad.PruebasProteccionContraAtaques.test_ids_mal_formados_no_provocan_error_500) ... Bad Request: /venta/nueva/
+Bad Request: /venta/nueva/
+ok
+test_inyeccion_sql_en_filtro_de_auditoria_no_rompe_nada (ventas.tests.test_seguridad.PruebasProteccionContraAtaques.test_inyeccion_sql_en_filtro_de_auditoria_no_rompe_nada) ... ok
+test_cajero_no_gestiona_usuarios (ventas.tests.test_reglas.PruebasPermisos.test_cajero_no_gestiona_usuarios) ... ok
+test_chef_prepara_pero_no_vende (ventas.tests.test_reglas.PruebasPermisos.test_chef_prepara_pero_no_vende) ... ok
+test_permiso_inexistente_se_niega (ventas.tests.test_reglas.PruebasPermisos.test_permiso_inexistente_se_niega) ... ok
+test_solo_admin_anula_ventas (ventas.tests.test_reglas.PruebasPermisos.test_solo_admin_anula_ventas) ... ok
+test_bloqueo_tras_cinco_intentos (ventas.tests.test_reglas.PruebasReglas.test_bloqueo_tras_cinco_intentos) ... ok
+test_caja_cuadra (ventas.tests.test_reglas.PruebasReglas.test_caja_cuadra) ... ok
+test_caja_falta_dinero (ventas.tests.test_reglas.PruebasReglas.test_caja_falta_dinero) ... ok
+test_caja_no_acepta_contado_negativo (ventas.tests.test_reglas.PruebasReglas.test_caja_no_acepta_contado_negativo) ... ok
+test_caja_sobra_dinero (ventas.tests.test_reglas.PruebasReglas.test_caja_sobra_dinero) ... ok
+test_clave_segura (ventas.tests.test_reglas.PruebasReglas.test_clave_segura) ... ok
+test_comentario_muy_largo_falla (ventas.tests.test_reglas.PruebasReglas.test_comentario_muy_largo_falla) ... ok
+test_comentario_no_interpreta_html (ventas.tests.test_reglas.PruebasReglas.test_comentario_no_interpreta_html) ... ok
+test_comentario_quita_caracteres_de_control (ventas.tests.test_reglas.PruebasReglas.test_comentario_quita_caracteres_de_control) ... ok
+test_estaciones_por_categoria (ventas.tests.test_reglas.PruebasReglas.test_estaciones_por_categoria) ... ok
+test_formato_pesos (ventas.tests.test_reglas.PruebasReglas.test_formato_pesos) ... ok
+test_pedido_sin_cocina_queda_listo (ventas.tests.test_reglas.PruebasReglas.test_pedido_sin_cocina_queda_listo) ... ok
+test_pedido_solo_de_juegos_se_entrega_al_tiro (ventas.tests.test_reglas.PruebasReglas.test_pedido_solo_de_juegos_se_entrega_al_tiro) ... ok
+test_precio_cero_falla (ventas.tests.test_reglas.PruebasReglas.test_precio_cero_falla) ... ok
+test_precio_distinto_con_motivo_y_autorizacion_ok (ventas.tests.test_reglas.PruebasReglas.test_precio_distinto_con_motivo_y_autorizacion_ok) ... ok
+test_precio_distinto_sin_autorizacion_falla (ventas.tests.test_reglas.PruebasReglas.test_precio_distinto_sin_autorizacion_falla) ... ok
+test_precio_distinto_sin_motivo_falla (ventas.tests.test_reglas.PruebasReglas.test_precio_distinto_sin_motivo_falla) ... ok
+test_precio_igual_al_normal_no_es_ajuste (ventas.tests.test_reglas.PruebasReglas.test_precio_igual_al_normal_no_es_ajuste) ... ok
+test_total_rechaza_cantidad_cero (ventas.tests.test_reglas.PruebasReglas.test_total_rechaza_cantidad_cero) ... ok
+test_total_rechaza_precio_negativo (ventas.tests.test_reglas.PruebasReglas.test_total_rechaza_precio_negativo) ... ok
+test_total_suma_cantidad_por_precio (ventas.tests.test_reglas.PruebasReglas.test_total_suma_cantidad_por_precio) ... ok
+test_transiciones_de_pedido (ventas.tests.test_reglas.PruebasReglas.test_transiciones_de_pedido) ... ok
+
+----------------------------------------------------------------------
+Ran 81 tests in 19.790s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
+
+[RENDIMIENTO] 150 ventas en 0.73 s -> 5 ms por venta
+
+[RENDIMIENTO] Reporte con 150 ventas cargó en 4 ms

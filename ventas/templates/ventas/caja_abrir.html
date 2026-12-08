@@ -1,0 +1,5 @@
+{% extends "ventas/base.html" %}
+{% block contenido %}
+<div class="tarjeta"><h1>Abrir mi caja</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Abrir caja y empezar a vender</button></form></div>
+{% endblock %}

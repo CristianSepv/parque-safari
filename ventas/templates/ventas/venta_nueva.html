@@ -1,0 +1,46 @@
+{% extends "ventas/base.html" %}
+{% load static formato %}
+{% block titulo %}Vender{% endblock %}
+{% block contenido %}
+<p class="ayuda">{{ caja.punto_venta.nombre }} · caja de {{ user.nombre }}</p>
+<div id="aviso-js" class="mensajes oculto" role="alert"></div>
+<div class="pos">
+  <section aria-label="Productos">
+    {% for categoria, items in categorias.items %}
+      <h2 class="cat-titulo">{{ categoria }}</h2>
+      <div class="productos">
+        {% for m in items %}
+        <button type="button" class="producto" data-id="{{ m.producto_id }}" data-nombre="{{ m.producto.nombre }}" data-categoria="{{ m.producto.categoria }}" data-precio="{{ m.precio_actual }}">
+          <span class="nombre">{{ m.producto.nombre }}</span><span class="precio">{{ m.precio_actual|clp }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    {% empty %}<p class="tarjeta">Este punto de venta no tiene productos disponibles. Pide al administrador que arme el menú.</p>
+    {% endfor %}
+  </section>
+  <aside class="tarjeta carrito" aria-label="Venta actual">
+    <h2>Venta actual</h2>
+    <form method="post" id="form-venta">{% csrf_token %}
+      <div id="lineas"></div>
+      <div class="total"><span>Total</span><span id="total">$0</span></div>
+      <fieldset><legend>Modalidad</legend>
+        <label><input type="radio" name="modalidad" value="RAPIDA" checked> Venta rápida (retiro en barra)</label>
+        <label><input type="radio" name="modalidad" value="MESA"> Mesa</label>
+      </fieldset>
+      <div id="bloque-mesa" class="oculto"><label for="mesa">Mesa</label>
+        <select name="mesa" id="mesa"><option value="">Elige una mesa libre…</option>{% for m in mesas %}<option value="{{ m.pk }}">{{ m.codigo }}</option>{% endfor %}</select></div>
+      <label for="medio">Medio de pago</label>
+      <select name="medio" id="medio"><option value="EFECTIVO">Efectivo</option><option value="TARJETA">Tarjeta</option><option value="CONSUMO_INTERNO">Consumo interno (trabajador)</option></select>
+      <div id="bloque-trabajador" class="oculto"><label for="trabajador">Trabajador</label>
+        <select name="trabajador" id="trabajador"><option value="">Selecciona…</option>{% for t in trabajadores %}<option value="{{ t.pk }}">{{ t.nombre }}</option>{% endfor %}</select></div>
+      <div id="bloque-autoriza" class="oculto tarjeta"><strong>Precio especial: autoriza el administrador</strong>
+        <label for="autoriza_usuario">Usuario del administrador</label><input type="text" name="autoriza_usuario" id="autoriza_usuario" autocomplete="off">
+        <label for="autoriza_clave">Contraseña</label><input type="password" name="autoriza_clave" id="autoriza_clave" autocomplete="off"></div>
+      <input type="hidden" name="carrito" id="campo-carrito">
+      <p><button class="btn grande" type="submit">Confirmar venta</button></p>
+    </form>
+  </aside>
+</div>
+{% if carrito_previo %}{{ carrito_previo|json_script:"carrito-previo" }}{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'ventas/js/pos.js' %}"></script>{% endblock %}

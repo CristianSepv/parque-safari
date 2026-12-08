@@ -1,0 +1,31 @@
+test_cajero_no_gestiona_usuarios (ventas.tests.test_reglas.PruebasPermisos.test_cajero_no_gestiona_usuarios) ... ok
+test_chef_prepara_pero_no_vende (ventas.tests.test_reglas.PruebasPermisos.test_chef_prepara_pero_no_vende) ... ok
+test_permiso_inexistente_se_niega (ventas.tests.test_reglas.PruebasPermisos.test_permiso_inexistente_se_niega) ... ok
+test_solo_admin_anula_ventas (ventas.tests.test_reglas.PruebasPermisos.test_solo_admin_anula_ventas) ... ok
+test_bloqueo_tras_cinco_intentos (ventas.tests.test_reglas.PruebasReglas.test_bloqueo_tras_cinco_intentos) ... ok
+test_caja_cuadra (ventas.tests.test_reglas.PruebasReglas.test_caja_cuadra) ... ok
+test_caja_falta_dinero (ventas.tests.test_reglas.PruebasReglas.test_caja_falta_dinero) ... ok
+test_caja_no_acepta_contado_negativo (ventas.tests.test_reglas.PruebasReglas.test_caja_no_acepta_contado_negativo) ... ok
+test_caja_sobra_dinero (ventas.tests.test_reglas.PruebasReglas.test_caja_sobra_dinero) ... ok
+test_clave_segura (ventas.tests.test_reglas.PruebasReglas.test_clave_segura) ... ok
+test_comentario_muy_largo_falla (ventas.tests.test_reglas.PruebasReglas.test_comentario_muy_largo_falla) ... ok
+test_comentario_no_interpreta_html (ventas.tests.test_reglas.PruebasReglas.test_comentario_no_interpreta_html) ... ok
+test_comentario_quita_caracteres_de_control (ventas.tests.test_reglas.PruebasReglas.test_comentario_quita_caracteres_de_control) ... ok
+test_estaciones_por_categoria (ventas.tests.test_reglas.PruebasReglas.test_estaciones_por_categoria) ... ok
+test_formato_pesos (ventas.tests.test_reglas.PruebasReglas.test_formato_pesos) ... ok
+test_pedido_sin_cocina_queda_listo (ventas.tests.test_reglas.PruebasReglas.test_pedido_sin_cocina_queda_listo) ... ok
+test_pedido_solo_de_juegos_se_entrega_al_tiro (ventas.tests.test_reglas.PruebasReglas.test_pedido_solo_de_juegos_se_entrega_al_tiro) ... ok
+test_precio_cero_falla (ventas.tests.test_reglas.PruebasReglas.test_precio_cero_falla) ... ok
+test_precio_distinto_con_motivo_y_autorizacion_ok (ventas.tests.test_reglas.PruebasReglas.test_precio_distinto_con_motivo_y_autorizacion_ok) ... ok
+test_precio_distinto_sin_autorizacion_falla (ventas.tests.test_reglas.PruebasReglas.test_precio_distinto_sin_autorizacion_falla) ... ok
+test_precio_distinto_sin_motivo_falla (ventas.tests.test_reglas.PruebasReglas.test_precio_distinto_sin_motivo_falla) ... ok
+test_precio_igual_al_normal_no_es_ajuste (ventas.tests.test_reglas.PruebasReglas.test_precio_igual_al_normal_no_es_ajuste) ... ok
+test_total_rechaza_cantidad_cero (ventas.tests.test_reglas.PruebasReglas.test_total_rechaza_cantidad_cero) ... ok
+test_total_rechaza_precio_negativo (ventas.tests.test_reglas.PruebasReglas.test_total_rechaza_precio_negativo) ... ok
+test_total_suma_cantidad_por_precio (ventas.tests.test_reglas.PruebasReglas.test_total_suma_cantidad_por_precio) ... ok
+test_transiciones_de_pedido (ventas.tests.test_reglas.PruebasReglas.test_transiciones_de_pedido) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.001s
+
+OK

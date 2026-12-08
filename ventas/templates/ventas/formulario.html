@@ -1,0 +1,6 @@
+{% extends "ventas/base.html" %}
+{% block contenido %}
+<div class="tarjeta"><h1>{{ titulo }}</h1>
+<form method="post" novalidate>{% csrf_token %}{{ form.as_p }}
+<button class="btn" type="submit">Guardar</button> <a class="btn sec" href="{% url volver %}">Cancelar</a></form></div>
+{% endblock %}

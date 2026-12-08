@@ -1,0 +1,17 @@
+{% extends "ventas/base.html" %}
+{% block titulo %}Ingresar{% endblock %}
+{% block contenido %}
+<div class="login tarjeta">
+  <h1>Ingresar al sistema</h1>
+  <form method="post" autocomplete="off">{% csrf_token %}
+    {% if form.non_field_errors %}<ul class="errorlist"><li>Usuario o contraseña incorrectos, o la cuenta está bloqueada temporalmente.</li></ul>{% endif %}
+    <label for="id_username">Usuario</label>
+    <input type="text" name="username" id="id_username" autofocus required autocomplete="username">
+    <label for="id_password">Contraseña</label>
+    <input type="password" name="password" id="id_password" required autocomplete="current-password">
+    <input type="hidden" name="next" value="{{ next }}">
+    <p><button class="btn grande" type="submit">Entrar</button></p>
+    <p class="ayuda">Tras 5 intentos fallidos la cuenta se bloquea 15 minutos.</p>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "ventas/base.html" %}
+{% load formato %}
+{% block contenido %}
+<h1>Reportes y estadísticas</h1>
+<form method="get" class="tarjeta"><label for="desde">Desde</label><input type="date" name="desde" id="desde" value="{{ desde|date:'Y-m-d' }}">
+<label for="hasta">Hasta</label><input type="date" name="hasta" id="hasta" value="{{ hasta|date:'Y-m-d' }}"><p><button class="btn" type="submit">Consultar</button></p></form>
+<div class="rejilla">
+<section class="tarjeta"><h2>Total de ventas</h2><p><strong>{{ total|clp }}</strong> en {{ cantidad }} venta(s) confirmadas</p>
+<table><tbody>{% for p in por_punto %}<tr><td>{{ p.punto_venta__nombre }}</td><td class="num">{{ p.total|clp }}</td></tr>{% empty %}<tr><td>Sin ventas en el período.</td></tr>{% endfor %}</tbody></table></section>
+<section class="tarjeta"><h2>Tiempos de espera</h2>{% if espera_promedio is None %}<p>Aún no hay pedidos entregados en el período.</p>{% else %}<p>Promedio: <strong>{{ espera_promedio }} min</strong><br>Máximo: <strong>{{ espera_maxima }} min</strong></p>{% endif %}</section>
+</div>
+<section class="tarjeta"><h2>Ranking de productos</h2><table><thead><tr><th>Producto</th><th class="num">Unidades</th><th class="num">Monto</th></tr></thead><tbody>
+{% for r in ranking %}<tr><td>{{ r.producto__nombre }}</td><td class="num">{{ r.unidades }}</td><td class="num">{{ r.monto|clp }}</td></tr>{% empty %}<tr><td colspan="3">Sin datos.</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

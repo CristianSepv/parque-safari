@@ -1,0 +1,32 @@
+{% extends "ventas/base.html" %}
+{% load formato %}
+{% block contenido %}
+<h1>Hola, {{ user.nombre }}</h1>
+<div class="rejilla">
+  <section class="tarjeta">
+    <h2>Jornada de hoy</h2>
+    {% if jornada %}
+      <p><span class="insignia verde">ABIERTA</span> desde las {{ jornada.abierta_en|time:"H:i" }}</p>
+      {% if user.rol == "ADMIN" %}<form method="post" action="{% url 'jornada_cerrar' %}">{% csrf_token %}<button class="btn peligro" type="submit">Cerrar jornada</button></form>{% endif %}
+    {% else %}
+      <p><span class="insignia dorada">SIN ABRIR</span></p>
+      {% if user.rol == "ADMIN" or user.rol == "CAJERO" %}<form method="post" action="{% url 'jornada_abrir' %}">{% csrf_token %}<button class="btn" type="submit">Abrir jornada</button></form>{% endif %}
+    {% endif %}
+  </section>
+  {% if user.rol == "CAJERO" %}
+  <section class="tarjeta">
+    <h2>Mi caja</h2>
+    {% if caja %}
+      <p>{{ caja.punto_venta.nombre }} · fondo inicial {{ caja.fondo_inicial|clp }}</p>
+      <p><a class="btn" href="{% url 'venta_nueva' %}">Vender</a> <a class="btn sec" href="{% url 'caja_cerrar' %}">Cerrar caja</a></p>
+    {% else %}
+      <p>No tienes una caja abierta.</p>
+      {% if jornada %}<a class="btn" href="{% url 'caja_abrir' %}">Abrir mi caja</a>{% endif %}
+    {% endif %}
+  </section>
+  {% endif %}
+  {% if pedidos_activos is not None %}
+  <section class="tarjeta"><h2>Pedidos activos</h2><p>{{ pedidos_activos }} pedido(s) en curso.</p><a class="btn sec" href="{% url 'pedidos' %}">Ver pedidos</a></section>
+  {% endif %}
+</div>
+{% endblock %}

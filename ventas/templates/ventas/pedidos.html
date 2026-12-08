@@ -1,0 +1,18 @@
+{% extends "ventas/base.html" %}
+{% block contenido %}
+<h1>Pedidos</h1>
+<div class="columnas">
+{% for estado, titulo, tarjetas in columnas %}
+  <section aria-label="{{ titulo }}"><h2>{{ titulo }} ({{ tarjetas|length }})</h2>
+  {% for t in tarjetas %}<article class="pedido{% if t.minutos >= 15 %} tarde{% endif %}">
+    <strong>N° {{ t.pedido.venta.folio }}</strong> · {% if t.pedido.mesa %}Mesa {{ t.pedido.mesa.codigo }}{% else %}Venta rápida{% endif %} · {{ t.minutos }} min
+    <ul>{% for d in t.detalles %}<li>{{ d.detalle_venta.cantidad }} x {{ d.detalle_venta.producto.nombre }} <small>({{ d.estacion }})</small>
+      {% if d.comentario_preparacion %}<br><span class="comentario">{{ d.comentario_preparacion }}</span>{% endif %}</li>{% endfor %}</ul>
+    {% if estado == "RECIBIDO" and puede_preparar %}<form method="post" action="{% url 'pedido_accion' t.pedido.pk 'preparar' %}">{% csrf_token %}<button class="btn" type="submit">Empezar a preparar</button></form>{% endif %}
+    {% if estado == "EN_PREPARACION" and puede_preparar %}<form method="post" action="{% url 'pedido_accion' t.pedido.pk 'listo' %}">{% csrf_token %}<button class="btn" type="submit">Marcar listo</button></form>{% endif %}
+    {% if estado == "LISTO" and puede_entregar %}<form method="post" action="{% url 'pedido_accion' t.pedido.pk 'entregar' %}">{% csrf_token %}<button class="btn" type="submit">Registrar entrega</button></form>{% endif %}
+  </article>{% empty %}<p class="ayuda">Sin pedidos.</p>{% endfor %}
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

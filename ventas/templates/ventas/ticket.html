@@ -1,0 +1,30 @@
+{% extends "ventas/base.html" %}
+{% load formato %}
+{% block titulo %}Venta N° {{ venta.folio }}{% endblock %}
+{% block contenido %}
+<p class="no-imprimir"><a class="btn" href="{% url 'venta_nueva' %}">Nueva venta</a> <a class="btn sec" href="{% url 'ventas_lista' %}">Ver ventas</a></p>
+<p class="no-imprimir ayuda">Venta N° {{ venta.folio }} registrada. Ticket digital (versión provisoria hasta contar con impresoras térmicas).</p>
+<div class="tickets">
+  <article class="ticket"><h3>COMPROBANTE DE VENTA</h3>
+    <div>N° {{ venta.folio }} · {{ venta.creada_en|date:"d/m/Y H:i" }}</div>
+    <div>{{ venta.punto_venta.nombre }} · Cajero: {{ venta.usuario.nombre }}</div><hr>
+    {% for d in detalles %}<div class="linea-t"><span>{{ d.cantidad }} x {{ d.producto.nombre }}</span><span>{{ d.subtotal|clp }}</span></div>
+      {% if d.precio_aplicado != d.precio_normal %}<div>(precio especial)</div>{% endif %}{% endfor %}<hr>
+    <div class="linea-t"><strong>TOTAL</strong><strong>{{ venta.total|clp }}</strong></div>
+    <div>Pago: {{ pago.get_medio_display }}</div>
+    {% if venta.estado == "ANULADA" %}<h3>*** ANULADA ***</h3>{% endif %}
+  </article>
+  {% if cocina %}<article class="ticket"><h3>TICKET DE COCINA</h3>
+    <div>N° {{ venta.folio }} · {{ venta.creada_en|date:"H:i" }}</div>
+    <div>{% if venta.pedido.mesa %}MESA {{ venta.pedido.mesa.codigo }}{% else %}VENTA RÁPIDA{% endif %}</div><hr>
+    {% for d in cocina %}<div><strong>{{ d.cantidad }} x {{ d.producto.nombre }}</strong></div>
+      {% if d.detalle_pedido.comentario_preparacion %}<div>» {{ d.detalle_pedido.comentario_preparacion }}</div>{% endif %}{% endfor %}
+  </article>{% endif %}
+  {% if barra %}<article class="ticket"><h3>TICKET DE BARRA</h3>
+    <div>N° {{ venta.folio }} · {{ venta.creada_en|date:"H:i" }}</div><hr>
+    {% for d in barra %}<div><strong>{{ d.cantidad }} x {{ d.producto.nombre }}</strong></div>{% endfor %}
+  </article>{% endif %}
+</div>
+<p class="no-imprimir"><button type="button" class="btn sec" id="imprimir">Imprimir</button></p>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'ventas/js/imprimir.js' %}"></script>{% endblock %}

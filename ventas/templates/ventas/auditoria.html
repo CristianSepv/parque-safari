@@ -1,0 +1,8 @@
+{% extends "ventas/base.html" %}
+{% block contenido %}
+<h1>Auditoría</h1>
+<form method="get" class="tarjeta"><label for="accion">Filtrar por acción</label><input type="text" name="accion" id="accion" value="{{ accion }}" placeholder="Ej: VENTA_ANULADA"><p><button class="btn sec" type="submit">Filtrar</button></p></form>
+<table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Motivo</th><th>IP</th></tr></thead><tbody>
+{% for r in registros %}<tr><td>{{ r.registrada_en|date:"d/m/Y H:i:s" }}</td><td>{{ r.usuario.nombre|default:"—" }}</td><td>{{ r.accion }}</td><td>{{ r.entidad }} {{ r.entidad_id }}</td><td>{{ r.motivo }}</td><td>{{ r.ip|default:"" }}</td></tr>
+{% empty %}<tr><td colspan="6">Sin registros.</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

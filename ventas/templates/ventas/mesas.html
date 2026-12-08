@@ -1,0 +1,19 @@
+{% extends "ventas/base.html" %}
+{% block contenido %}
+<h1>Mesas</h1>
+{% if puede_gestionar %}<p><a class="btn" href="{% url 'mesa_nueva' %}">Crear mesa</a></p>{% endif %}
+<div class="mesas">
+{% for f in filas %}
+  <article class="mesa {% if f.asignacion %}ocupada{% elif f.mesa.habilitada %}libre{% else %}deshabilitada{% endif %}">
+    <strong>{{ f.mesa.codigo }}</strong> <small>{{ f.mesa.punto_venta.nombre }}</small><br>
+    {% if f.asignacion %}Ocupada · venta N° {{ f.asignacion.pedido.venta.folio }} · {{ f.minutos }} min
+      <form method="post" action="{% url 'mesa_liberar' f.mesa.pk %}">{% csrf_token %}<button class="btn sec chico" type="submit">Liberar</button></form>
+      {% if libres %}<form method="post" action="{% url 'mesa_reasignar' f.mesa.pk %}">{% csrf_token %}
+        <select name="destino" aria-label="Mesa de destino">{% for l in libres %}{% if l.punto_venta_id == f.mesa.punto_venta_id %}<option value="{{ l.pk }}">{{ l.codigo }}</option>{% endif %}{% endfor %}</select>
+        <button class="btn sec chico" type="submit">Cambiar de mesa</button></form>{% endif %}
+    {% elif f.mesa.habilitada %}Libre{% else %}Deshabilitada{% endif %}
+    {% if puede_gestionar and not f.asignacion %}<form method="post" action="{% url 'mesa_alternar' f.mesa.pk %}">{% csrf_token %}<button class="btn sec chico" type="submit">{% if f.mesa.habilitada %}Deshabilitar{% else %}Habilitar{% endif %}</button></form>{% endif %}
+  </article>
+{% empty %}<p class="tarjeta">Aún no hay mesas creadas.</p>{% endfor %}
+</div>
+{% endblock %}

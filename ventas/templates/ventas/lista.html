@@ -1,0 +1,9 @@
+{% extends "ventas/base.html" %}
+{% block contenido %}
+<h1>{{ titulo }}</h1>
+{% if nuevo %}<p><a class="btn" href="{% url nuevo.0 %}">{{ nuevo.1 }}</a></p>{% endif %}
+<table><thead><tr>{% for c in columnas %}<th>{{ c }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for f in filas %}<tr>{% for c in f.celdas %}<td>{{ c }}</td>{% endfor %}<td>{% if f.editar %}<a class="btn sec chico" href="{% url f.editar.0 f.editar.1 %}">Editar</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="{{ columnas|length|add:1 }}">Sin registros.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

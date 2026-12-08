@@ -1,0 +1,8 @@
+{% extends "ventas/base.html" %}
+{% load formato %}
+{% block contenido %}
+<div class="tarjeta"><h1>Cerrar mi caja</h1>
+<p>Fondo inicial: <strong>{{ caja.fondo_inicial|clp }}</strong> · Ventas en efectivo: <strong>{{ ventas_efectivo|clp }}</strong></p>
+<p>Efectivo que debería haber en la caja: <strong>{{ esperado|clp }}</strong></p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn peligro" type="submit">Cerrar caja</button></form></div>
+{% endblock %}

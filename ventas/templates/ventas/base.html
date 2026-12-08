@@ -1,0 +1,34 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Parque Safari{% endblock %} · Ventas Parque Safari</title>
+<link rel="stylesheet" href="{% static 'ventas/css/app.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<header class="topbar">
+  <span class="marca">Parque Safari · Ventas</span>
+  <nav aria-label="Menú principal">
+    <a href="{% url 'inicio' %}">Inicio</a>
+    {% if puede.ventas %}<a href="{% url 'venta_nueva' %}">Vender</a>{% endif %}
+    {% if puede.pedidos %}<a href="{% url 'pedidos' %}">Pedidos</a>{% endif %}
+    {% if puede.mesas %}<a href="{% url 'mesas' %}">Mesas</a>{% endif %}
+    {% if puede.historial %}<a href="{% url 'ventas_lista' %}">Ventas</a>{% endif %}
+    {% if puede.admin %}<a href="{% url 'usuarios' %}">Usuarios</a><a href="{% url 'puntos_venta' %}">Puntos de venta</a><a href="{% url 'productos' %}">Productos</a><a href="{% url 'menus' %}">Menús</a>{% endif %}
+    {% if puede.reportes %}<a href="{% url 'reportes' %}">Reportes</a><a href="{% url 'consumo_interno' %}">Consumo interno</a><a href="{% url 'auditoria' %}">Auditoría</a>{% endif %}
+  </nav>
+  <span class="usuario">{{ user.nombre }} · {{ user.get_rol_display }}
+    <a href="{% url 'cambiar_clave' %}" class="btn sec chico">Mi clave</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn sec chico" type="submit">Salir</button></form>
+  </span>
+</header>
+{% endif %}
+<main class="contenedor">
+{% if messages %}<ul class="mensajes" role="status">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+{% block contenido %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

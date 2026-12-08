@@ -1,0 +1,10 @@
+{% extends "ventas/base.html" %}
+{% load formato %}
+{% block contenido %}
+<h1>Consumo interno del personal</h1>
+<form method="get" class="tarjeta"><label for="mes">Mes</label><input type="month" name="mes" id="mes" value="{{ mes|date:'Y-m' }}"><p><button class="btn" type="submit">Ver</button></p></form>
+<section class="tarjeta"><h2>Monto acumulado por trabajador</h2><table><thead><tr><th>Trabajador</th><th class="num">Monto</th></tr></thead><tbody>
+{% for r in resumen %}<tr><td>{{ r.consumo_trabajador__nombre }}</td><td class="num">{{ r.total|clp }}</td></tr>{% empty %}<tr><td colspan="2">Sin consumos en el mes.</td></tr>{% endfor %}</tbody></table></section>
+<section class="tarjeta"><h2>Detalle de productos</h2><table><thead><tr><th>Trabajador</th><th>Producto</th><th class="num">Unidades</th></tr></thead><tbody>
+{% for d in detalle %}<tr><td>{{ d.venta__consumo_trabajador__nombre }}</td><td>{{ d.producto__nombre }}</td><td class="num">{{ d.cantidad }}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

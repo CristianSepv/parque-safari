@@ -1,0 +1,17 @@
+# /etc/systemd/system/safari.service  -> ejecuta la aplicación con Gunicorn
+[Unit]
+Description=Sistema de ventas Parque Safari (Gunicorn)
+After=network.target postgresql.service
+
+[Service]
+User=safari
+Group=www-data
+WorkingDirectory=/opt/safari/app
+EnvironmentFile=/opt/safari/app/.env
+ExecStart=/opt/safari/venv/bin/gunicorn config.wsgi:application --bind unix:/run/safari.sock --workers 3 --timeout 30
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

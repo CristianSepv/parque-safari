@@ -1,0 +1,10 @@
+{% extends "ventas/base.html" %}
+{% load formato %}
+{% block contenido %}
+<div class="tarjeta"><h1>Caja cerrada</h1>
+<p>Efectivo contado: <strong>{{ caja.efectivo_contado|clp }}</strong></p>
+{% if caja.diferencia == 0 %}<p><span class="insignia verde">La caja cuadra</span></p>
+{% elif caja.diferencia < 0 %}<p><span class="insignia roja">Faltan {{ caja.diferencia|clp }}</span></p>
+{% else %}<p><span class="insignia dorada">Sobran {{ caja.diferencia|clp }}</span></p>{% endif %}
+<a class="btn" href="{% url 'inicio' %}">Volver al inicio</a></div>
+{% endblock %}

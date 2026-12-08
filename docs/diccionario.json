@@ -1,0 +1,765 @@
+{
+ "usuario": {
+  "descripcion": "Personas que usan el sistema (administrador, cajero, mesero, chef).",
+  "columnas": [
+   [
+    "usuario_id",
+    "UUID",
+    "NO",
+    "PK",
+    "Identificador único del usuario"
+   ],
+   [
+    "password",
+    "VARCHAR(128)",
+    "NO",
+    "",
+    "Hash de la contraseña (PBKDF2); nunca se guarda en texto"
+   ],
+   [
+    "last_login",
+    "TIMESTAMPTZ",
+    "SI",
+    "",
+    "Último ingreso al sistema"
+   ],
+   [
+    "nombre",
+    "VARCHAR(120)",
+    "NO",
+    "",
+    "Nombre de la persona"
+   ],
+   [
+    "nombre_usuario",
+    "VARCHAR(80)",
+    "NO",
+    "UQ",
+    "Nombre para ingresar al sistema"
+   ],
+   [
+    "rol",
+    "VARCHAR(10)",
+    "NO",
+    "CK",
+    "ADMIN, CAJERO, MESERO o CHEF"
+   ],
+   [
+    "activo",
+    "BOOLEAN",
+    "NO",
+    "",
+    "Si puede ingresar (los usuarios no se borran, se desactivan)"
+   ],
+   [
+    "intentos_fallidos",
+    "SMALLINT",
+    "NO",
+    "",
+    "Intentos de ingreso fallidos seguidos"
+   ],
+   [
+    "bloqueado_hasta",
+    "TIMESTAMPTZ",
+    "SI",
+    "",
+    "Hasta cuándo está bloqueada la cuenta"
+   ],
+   [
+    "creado_en",
+    "TIMESTAMPTZ",
+    "NO",
+    "",
+    "Fecha de creación"
+   ],
+   [
+    "desactivado_en",
+    "TIMESTAMPTZ",
+    "SI",
+    "",
+    "Fecha en que se desactivó"
+   ]
+  ]
+ },
+ "punto_venta": {
+  "descripcion": "Locales del parque donde se vende (restaurante, heladería, souvenir, tickets).",
+  "columnas": [
+   [
+    "punto_venta_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador del punto de venta"
+   ],
+   [
+    "nombre",
+    "VARCHAR(100)",
+    "NO",
+    "UQ",
+    "Nombre del local"
+   ],
+   [
+    "tipo",
+    "VARCHAR(40)",
+    "NO",
+    "",
+    "Tipo de local (comida, helados, souvenir, juegos)"
+   ],
+   [
+    "activo",
+    "BOOLEAN",
+    "NO",
+    "",
+    "Si el local está en uso"
+   ]
+  ]
+ },
+ "producto": {
+  "descripcion": "Catálogo general de productos y tickets.",
+  "columnas": [
+   [
+    "producto_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador del producto"
+   ],
+   [
+    "nombre",
+    "VARCHAR(120)",
+    "NO",
+    "",
+    "Nombre del producto"
+   ],
+   [
+    "categoria",
+    "VARCHAR(40)",
+    "NO",
+    "",
+    "Preparados, Productos terminados o Juegos"
+   ],
+   [
+    "activo",
+    "BOOLEAN",
+    "NO",
+    "",
+    "Si se puede vender"
+   ],
+   [
+    "creado_en",
+    "TIMESTAMPTZ",
+    "NO",
+    "",
+    "Fecha de creación"
+   ]
+  ]
+ },
+ "menu_punto_venta": {
+  "descripcion": "Menú propio de cada local: qué producto vende y a qué precio.",
+  "columnas": [
+   [
+    "menu_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador"
+   ],
+   [
+    "punto_venta_id",
+    "BIGINT",
+    "NO",
+    "FK punto_venta",
+    "Local que ofrece el producto"
+   ],
+   [
+    "producto_id",
+    "BIGINT",
+    "NO",
+    "FK producto",
+    "Producto ofrecido"
+   ],
+   [
+    "precio_actual",
+    "INTEGER",
+    "NO",
+    "CK",
+    "Precio vigente en pesos (mayor que 0)"
+   ],
+   [
+    "disponible",
+    "BOOLEAN",
+    "NO",
+    "",
+    "Si hoy se puede vender en ese local"
+   ]
+  ]
+ },
+ "jornada": {
+  "descripcion": "Día de operación. Solo puede haber una abierta a la vez.",
+  "columnas": [
+   [
+    "jornada_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador de la jornada"
+   ],
+   [
+    "fecha_operativa",
+    "DATE",
+    "NO",
+    "UQ",
+    "Fecha del día de operación"
+   ],
+   [
+    "estado",
+    "VARCHAR(10)",
+    "NO",
+    "CK",
+    "ABIERTA o CERRADA"
+   ],
+   [
+    "abierta_por_id",
+    "UUID",
+    "NO",
+    "FK usuario",
+    "Quien abrió la jornada"
+   ],
+   [
+    "abierta_en",
+    "TIMESTAMPTZ",
+    "NO",
+    "",
+    "Momento de apertura"
+   ],
+   [
+    "cerrada_por_id",
+    "UUID",
+    "SI",
+    "FK usuario",
+    "Quien cerró la jornada"
+   ],
+   [
+    "cerrada_en",
+    "TIMESTAMPTZ",
+    "SI",
+    "",
+    "Momento de cierre"
+   ]
+  ]
+ },
+ "caja": {
+  "descripcion": "Caja chica individual de cada cajero dentro de una jornada.",
+  "columnas": [
+   [
+    "caja_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador de la caja"
+   ],
+   [
+    "jornada_id",
+    "BIGINT",
+    "NO",
+    "FK jornada",
+    "Jornada a la que pertenece"
+   ],
+   [
+    "usuario_id",
+    "UUID",
+    "NO",
+    "FK usuario",
+    "Cajero dueño de la caja"
+   ],
+   [
+    "punto_venta_id",
+    "BIGINT",
+    "NO",
+    "FK punto_venta",
+    "Local donde vende"
+   ],
+   [
+    "estado",
+    "VARCHAR(10)",
+    "NO",
+    "CK",
+    "ABIERTA o CERRADA"
+   ],
+   [
+    "fondo_inicial",
+    "INTEGER",
+    "NO",
+    "",
+    "Dinero con que parte la caja (pesos)"
+   ],
+   [
+    "abierta_en",
+    "TIMESTAMPTZ",
+    "NO",
+    "",
+    "Momento de apertura"
+   ],
+   [
+    "cerrada_en",
+    "TIMESTAMPTZ",
+    "SI",
+    "",
+    "Momento de cierre"
+   ],
+   [
+    "efectivo_contado",
+    "INTEGER",
+    "SI",
+    "",
+    "Efectivo contado al cerrar"
+   ],
+   [
+    "diferencia",
+    "INTEGER",
+    "SI",
+    "",
+    "Contado menos esperado (0 = cuadra)"
+   ]
+  ]
+ },
+ "mesa": {
+  "descripcion": "Mesas del restaurante (A1 a H7).",
+  "columnas": [
+   [
+    "mesa_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador de la mesa"
+   ],
+   [
+    "punto_venta_id",
+    "BIGINT",
+    "NO",
+    "FK punto_venta",
+    "Local al que pertenece"
+   ],
+   [
+    "codigo",
+    "VARCHAR(12)",
+    "NO",
+    "UQ*",
+    "Código de la mesa (único por local)"
+   ],
+   [
+    "habilitada",
+    "BOOLEAN",
+    "NO",
+    "",
+    "Si está disponible para usar hoy"
+   ]
+  ]
+ },
+ "venta": {
+  "descripcion": "Venta confirmada o anulada. No se borra nunca.",
+  "columnas": [
+   [
+    "venta_id",
+    "UUID",
+    "NO",
+    "PK",
+    "Identificador de la venta"
+   ],
+   [
+    "folio",
+    "BIGINT",
+    "NO",
+    "UQ",
+    "Número correlativo visible en el ticket"
+   ],
+   [
+    "caja_id",
+    "BIGINT",
+    "NO",
+    "FK caja",
+    "Caja que registró la venta"
+   ],
+   [
+    "usuario_id",
+    "UUID",
+    "NO",
+    "FK usuario",
+    "Cajero que vendió"
+   ],
+   [
+    "punto_venta_id",
+    "BIGINT",
+    "NO",
+    "FK punto_venta",
+    "Local de la venta"
+   ],
+   [
+    "estado",
+    "VARCHAR(12)",
+    "NO",
+    "CK",
+    "CONFIRMADA o ANULADA"
+   ],
+   [
+    "modalidad",
+    "VARCHAR(10)",
+    "NO",
+    "CK",
+    "RAPIDA (retiro en barra) o MESA"
+   ],
+   [
+    "total",
+    "INTEGER",
+    "NO",
+    "",
+    "Monto total en pesos"
+   ],
+   [
+    "consumo_trabajador_id",
+    "UUID",
+    "SI",
+    "FK usuario",
+    "Trabajador, si es consumo interno"
+   ],
+   [
+    "creada_en",
+    "TIMESTAMPTZ",
+    "NO",
+    "",
+    "Fecha y hora de la venta"
+   ],
+   [
+    "anulada_por_id",
+    "UUID",
+    "SI",
+    "FK usuario",
+    "Quien anuló la venta"
+   ],
+   [
+    "motivo_anulacion",
+    "VARCHAR(250)",
+    "NO",
+    "",
+    "Motivo de la anulación (vacío si no está anulada)"
+   ]
+  ]
+ },
+ "detalle_venta": {
+  "descripcion": "Productos de cada venta, con el precio normal y el aplicado.",
+  "columnas": [
+   [
+    "detalle_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador de la línea"
+   ],
+   [
+    "venta_id",
+    "UUID",
+    "NO",
+    "FK venta",
+    "Venta a la que pertenece"
+   ],
+   [
+    "producto_id",
+    "BIGINT",
+    "NO",
+    "FK producto",
+    "Producto vendido"
+   ],
+   [
+    "cantidad",
+    "SMALLINT",
+    "NO",
+    "",
+    "Unidades (1 a 99)"
+   ],
+   [
+    "precio_normal",
+    "INTEGER",
+    "NO",
+    "",
+    "Precio del menú al momento de vender"
+   ],
+   [
+    "precio_aplicado",
+    "INTEGER",
+    "NO",
+    "",
+    "Precio cobrado (distinto si hubo convenio)"
+   ],
+   [
+    "motivo_ajuste",
+    "VARCHAR(250)",
+    "NO",
+    "",
+    "Motivo del precio especial"
+   ],
+   [
+    "autorizado_por_id",
+    "UUID",
+    "SI",
+    "FK usuario",
+    "Administrador que autorizó el precio"
+   ]
+  ]
+ },
+ "pago": {
+  "descripcion": "Medio de pago de la venta.",
+  "columnas": [
+   [
+    "pago_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador del pago"
+   ],
+   [
+    "venta_id",
+    "UUID",
+    "NO",
+    "FK venta",
+    "Venta pagada"
+   ],
+   [
+    "medio",
+    "VARCHAR(20)",
+    "NO",
+    "CK",
+    "EFECTIVO, TARJETA o CONSUMO_INTERNO"
+   ],
+   [
+    "monto",
+    "INTEGER",
+    "NO",
+    "",
+    "Monto pagado en pesos"
+   ],
+   [
+    "recibido_en",
+    "TIMESTAMPTZ",
+    "NO",
+    "",
+    "Momento del pago"
+   ]
+  ]
+ },
+ "pedido": {
+  "descripcion": "Pedido que sigue cocina/barra hasta la entrega.",
+  "columnas": [
+   [
+    "pedido_id",
+    "UUID",
+    "NO",
+    "PK",
+    "Identificador del pedido"
+   ],
+   [
+    "venta_id",
+    "UUID",
+    "NO",
+    "FK venta (UQ)",
+    "Venta que originó el pedido (1 a 1)"
+   ],
+   [
+    "mesa_id",
+    "BIGINT",
+    "SI",
+    "FK mesa",
+    "Mesa actual, si es para mesa"
+   ],
+   [
+    "estado",
+    "VARCHAR(20)",
+    "NO",
+    "CK",
+    "RECIBIDO, EN_PREPARACION, LISTO, ENTREGADO o CANCELADO"
+   ],
+   [
+    "recibido_en",
+    "TIMESTAMPTZ",
+    "NO",
+    "",
+    "Cuándo se recibió"
+   ],
+   [
+    "listo_en",
+    "TIMESTAMPTZ",
+    "SI",
+    "",
+    "Cuándo quedó listo"
+   ],
+   [
+    "entregado_en",
+    "TIMESTAMPTZ",
+    "SI",
+    "",
+    "Cuándo se entregó (mide el tiempo de espera)"
+   ],
+   [
+    "entregado_por_id",
+    "UUID",
+    "SI",
+    "FK usuario",
+    "Quien entregó el pedido"
+   ]
+  ]
+ },
+ "detalle_pedido": {
+  "descripcion": "Cada producto del pedido con su estación y comentario.",
+  "columnas": [
+   [
+    "detalle_pedido_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador"
+   ],
+   [
+    "pedido_id",
+    "UUID",
+    "NO",
+    "FK pedido",
+    "Pedido al que pertenece"
+   ],
+   [
+    "detalle_venta_id",
+    "BIGINT",
+    "NO",
+    "FK detalle_venta (UQ)",
+    "Línea de venta correspondiente"
+   ],
+   [
+    "estacion",
+    "VARCHAR(10)",
+    "NO",
+    "CK",
+    "COCINA, BARRA o JUEGOS"
+   ],
+   [
+    "comentario_preparacion",
+    "VARCHAR(250)",
+    "NO",
+    "",
+    "Instrucción para cocina (ej. sin mayonesa)"
+   ]
+  ]
+ },
+ "asignacion_mesa": {
+  "descripcion": "Historial de ocupación de mesas (permite medir tiempos).",
+  "columnas": [
+   [
+    "asignacion_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador"
+   ],
+   [
+    "mesa_id",
+    "BIGINT",
+    "NO",
+    "FK mesa",
+    "Mesa ocupada"
+   ],
+   [
+    "pedido_id",
+    "UUID",
+    "NO",
+    "FK pedido",
+    "Pedido que la ocupa"
+   ],
+   [
+    "asignada_en",
+    "TIMESTAMPTZ",
+    "NO",
+    "",
+    "Inicio de la ocupación"
+   ],
+   [
+    "liberada_en",
+    "TIMESTAMPTZ",
+    "SI",
+    "",
+    "Fin de la ocupación (vacío = ocupada)"
+   ],
+   [
+    "asignada_por_id",
+    "UUID",
+    "NO",
+    "FK usuario",
+    "Quien asignó la mesa"
+   ]
+  ]
+ },
+ "auditoria": {
+  "descripcion": "Registro de acciones importantes (quién, qué y cuándo).",
+  "columnas": [
+   [
+    "auditoria_id",
+    "BIGINT",
+    "NO",
+    "PK",
+    "Identificador"
+   ],
+   [
+    "usuario_id",
+    "UUID",
+    "SI",
+    "FK usuario",
+    "Quien hizo la acción (vacío si fue un intento sin ingresar)"
+   ],
+   [
+    "accion",
+    "VARCHAR(80)",
+    "NO",
+    "",
+    "Acción realizada (VENTA_ANULADA, LOGIN_FALLIDO...)"
+   ],
+   [
+    "entidad",
+    "VARCHAR(80)",
+    "NO",
+    "",
+    "Tabla o elemento afectado"
+   ],
+   [
+    "entidad_id",
+    "VARCHAR(100)",
+    "NO",
+    "",
+    "Identificador del elemento afectado"
+   ],
+   [
+    "motivo",
+    "VARCHAR(250)",
+    "NO",
+    "",
+    "Motivo, si corresponde"
+   ],
+   [
+    "datos_cambio",
+    "JSONB",
+    "SI",
+    "",
+    "Datos del cambio (semiestructurados)"
+   ],
+   [
+    "ip",
+    "INET",
+    "SI",
+    "",
+    "Dirección IP desde donde se hizo"
+   ],
+   [
+    "registrada_en",
+    "TIMESTAMPTZ",
+    "NO",
+    "",
+    "Fecha y hora del registro"
+   ]
+  ]
+ }
+}
